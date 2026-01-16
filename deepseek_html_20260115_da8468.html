@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Violão para Iniciantes | Professor Israel R. Silva</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --preto: #0a0a0a;
+            --preto-claro: #1a1a1a;
+            --dourado: #FFD700;
+            --dourado-claro: #FFF8DC;
+            --lilas: #C8A2C8;
+            --roxo: #8A2BE2;
+            --roxo-escuro: #4B0082;
+            --roxo-claro: #9370DB;
+            --branco: #f0f0f0;
+        }
+        
+        body {
+            background-color: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Estilo futurista para títulos */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, var(--dourado), var(--lilas), var(--roxo));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin: 2rem 0;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--dourado), var(--roxo));
+            border-radius: 2px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            border-left: 4px solid var(--roxo);
+            padding-left: 15px;
+            margin-top: 2.5rem;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: var(--lilas);
+            margin-top: 1.5rem;
+        }
+        
+        h4 {
+            font-size: 1.4rem;
+            color: var(--roxo-claro);
+        }
+        
+        /* Seção de cabeçalho/capa */
+        .header {
+            background: linear-gradient(135deg, var(--preto-claro) 0%, var(--roxo-escuro) 100%);
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 3px solid var(--dourado);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(138, 43, 226, 0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .logo {
+            font-size: 5rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--lilas);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .destaque {
+            color: var(--dourado);
+            font-weight: bold;
+        }
+        
+        /* Cards e seções */
+        .card {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--roxo);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.2);
+            border-left-color: var(--dourado);
+        }
+        
+        .card-gold {
+            border-left: 5px solid var(--dourado);
+        }
+        
+        .card-purple {
+            border-left: 5px solid var(--roxo-claro);
+        }
+        
+        /* Grid para módulos */
+        .modulos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .modulo {
+            background: linear-gradient(145deg, var(--preto-claro), rgba(75, 0, 130, 0.2));
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .modulo:hover {
+            border-color: var(--dourado);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .modulo h3 {
+            color: var(--dourado);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modulo h3 i {
+            color: var(--roxo-claro);
+        }
+        
+        /* Listas estilizadas */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.5rem;
+        }
+        
+        li::marker {
+            color: var(--dourado);
+        }
+        
+        .lista-destaque li {
+            background: rgba(138, 43, 226, 0.1);
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            border-left: 3px solid var(--lilas);
+        }
+        
+        /* Tabelas estilizadas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(90deg, var(--roxo-escuro), var(--roxo));
+            color: var(--dourado);
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        tr:hover {
+            background: rgba(138, 43, 226, 0.1);
+        }
+        
+        /* Barras de progresso */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: linear-gradient(90deg, var(--roxo), var(--lilas));
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            position: relative;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+            border-radius: 5px;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--roxo), var(--roxo-escuro));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(90deg, var(--roxo-escuro), var(--roxo));
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(90deg, var(--dourado), #daa520);
+            color: var(--preto);
+        }
+        
+        .btn-gold:hover {
+            background: linear-gradient(90deg, #daa520, var(--dourado));
+        }
+        
+        /* Seção do Professor */
+        .professor-section {
+            background: linear-gradient(135deg, rgba(75, 0, 130, 0.1), rgba(26, 26, 26, 0.9));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 2px solid var(--dourado);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .professor-foto {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--roxo), var(--dourado));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 5px solid var(--lilas);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .professor-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .professor-foto-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--roxo), var(--dourado));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 5px solid var(--lilas);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+        
+        .professor-foto-placeholder i {
+            font-size: 5rem;
+            color: white;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.8rem 1.5rem;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 30px;
+            border: 1px solid var(--roxo);
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: rgba(138, 43, 226, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        .contact-item i {
+            color: var(--dourado);
+            font-size: 1.2rem;
+        }
+        
+        /* Seção de Preços */
+        .precos-section {
+            margin: 3rem 0;
+        }
+        
+        .precos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .plano-preco {
+            background: linear-gradient(145deg, var(--preto-claro), rgba(75, 0, 130, 0.3));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--roxo-claro);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plano-preco:hover {
+            transform: translateY(-10px);
+            border-color: var(--dourado);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .plano-preco.recomendado {
+            border-color: var(--dourado);
+            transform: scale(1.05);
+        }
+        
+        .plano-preco.recomendado::before {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: linear-gradient(90deg, var(--dourado), #daa520);
+            color: var(--preto);
+            padding: 5px 35px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+        
+        .plano-titulo {
+            font-size: 1.8rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+        }
+        
+        .plano-preco .valor {
+            font-size: 3rem;
+            color: var(--lilas);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .plano-preco .valor small {
+            font-size: 1rem;
+            color: var(--branco);
+        }
+        
+        .plano-beneficios {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .plano-beneficios li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .plano-beneficios li i {
+            color: var(--dourado);
+        }
+        
+        /* Rodapé */
+        footer {
+            background: linear-gradient(135deg, var(--roxo-escuro) 0%, var(--preto-claro) 100%);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 2px solid var(--dourado);
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .modulos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            .professor-section {
+                padding: 1.5rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-item {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .precos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .plano-preco.recomendado {
+                transform: scale(1);
+            }
+        }
+        
+        /* Elementos decorativos */
+        .decorativo {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .decorativo-1 {
+            top: 10%;
+            right: 5%;
+        }
+        
+        .decorativo-2 {
+            bottom: 10%;
+            left: 5%;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--roxo), var(--lilas));
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge-gold {
+            background: linear-gradient(90deg, var(--dourado), #daa520);
+            color: var(--preto);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Seção de Apps */
+        .apps-section {
+            margin: 3rem 0;
+        }
+        
+        .app-card {
+            display: flex;
+            align-items: center;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--dourado);
+        }
+        
+        .app-icon {
+            font-size: 3rem;
+            color: var(--dourado);
+            margin-right: 1.5rem;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .app-info h4 {
+            margin-top: 0;
+            color: var(--lilas);
+        }
+        
+        .app-download {
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão do WhatsApp Flutuante -->
+    <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Tenho%20interesse%20no%20curso%20de%20violão%20para%20iniciantes." 
+       class="whatsapp-float" 
+       target="_blank" 
+       title="Fale comigo no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Cabeçalho/Capa -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-guitar"></i>
+            </div>
+            <h1>Curso de Violão para Iniciantes</h1>
+            <p class="tagline">Desenvolvimento <span class="destaque">seguro</span> e <span class="destaque">progressivo</span> mantendo a <span class="destaque">essência musical</span> desde a primeira aula</p>
+            <p class="tagline">Plano de 12 aulas do absoluto zero ao primeiro repertório</p>
+            
+            <div style="margin-top: 2rem;">
+                <a href="#planocurso" class="btn">Ver Plano de Aulas</a>
+                <a href="#professor" class="btn btn-gold">Conhecer o Professor</a>
+            </div>
+        </div>
+        
+        <div class="decorativo decorativo-1"></div>
+        <div class="decorativo decorativo-2"></div>
+    </header>
+    
+    <div class="container">
+        <!-- Seção do Professor -->
+        <section id="professor" class="professor-section">
+            <!-- COLOCAR SUA FOTO AQUI -->
+            <!-- Remova o placeholder abaixo e adicione sua foto -->
+            <div class="professor-foto-placeholder" id="fotoProfessor">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <!-- Para usar sua foto real, substitua o placeholder acima por:
+            <div class="professor-foto">
+                <img src="URL_DA_SUA_FOTO_AQUI" alt="Professor Israel R. Silva">
+            </div>
+            -->
+            
+            <h2 style="color: var(--dourado); border: none; padding: 0; text-align: center;">Professor Israel R. Silva</h2>
+            <p style="font-size: 1.2rem; max-width: 800px; margin-bottom: 1.5rem;">
+                Músico e educador com mais de 10 anos de experiência no ensino de violão para iniciantes. 
+                Especializado em metodologias que priorizam a segurança técnica e a satisfação musical imediata.
+                Atendo alunos de 10 a 16 anos com metodologia adaptada para jovens.
+            </p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <div>(81) 98336-9114</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>E-mail</strong>
+                        <div>israelfish34@gmail.com</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Localização</strong>
+                        <div>Recife, PE</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Tenho%20interesse%20no%20curso%20de%20violão%20para%20iniciantes." 
+                   class="btn btn-gold" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i> Agendar Aula Experimental
+                </a>
+            </div>
+        </section>
+        
+        <!-- Seção de Apps Recomendados -->
+        <section class="apps-section">
+            <h2>📱 Apps Essenciais para Aprender Violão</h2>
+            
+            <div class="app-card">
+                <div class="app-icon">
+                    <i class="fas fa-drum"></i>
+                </div>
+                <div class="app-info">
+                    <h4>Soundbrenner Metronome</h4>
+                    <p><strong>Melhor metrônomo gratuito</strong> - Interface intuitiva, visualização clara do tempo, múltiplos padrões rítmicos e personalização completa. Disponível para iOS e Android.</p>
+                    <p><span class="badge">Recomendação do Professor</span> <span class="badge badge-gold">GRATUITO</span></p>
+                </div>
+                <div class="app-download">
+                    <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-download"></i> Baixar
+                    </a>
+                </div>
+            </div>
+            
+            <div class="app-card">
+                <div class="app-icon">
+                    <i class="fas fa-guitar"></i>
+                </div>
+                <div class="app-info">
+                    <h4>Ultimate Guitar: Tabs & Chords</h4>
+                    <p>Maior biblioteca de cifras e tablaturas do mundo. Recursos premium incluem transposição, playback e metrônomo integrado.</p>
+                    <p><span class="badge">Versão gratuita disponível</span> <span class="badge badge-gold">ESSENCIAL</span></p>
+                </div>
+                <div class="app-download">
+                    <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-download"></i> Baixar
+                    </a>
+                </div>
+            </div>
+            
+            <div class="app-card">
+                <div class="app-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="app-info">
+                    <h4>Pro Metronome</h4>
+                    <p>Alternativa excelente ao Soundbrenner. Visualização clara, sons personalizáveis e funcionalidades avançadas para prática musical.</p>
+                    <p><span class="badge">Versão gratuita completa</span> <span class="badge badge-gold">FÁCIL DE USAR</span></p>
+                </div>
+                <div class="app-download">
+                    <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-download"></i> Baixar
+                    </a>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-style: italic; color: var(--lilas);">
+                <i class="fas fa-lightbulb"></i> <strong>Dica do Professor:</strong> O Soundbrenner é especialmente recomendado para iniciantes por sua interface simples e recursos visuais que facilitam a compreensão do ritmo.
+            </p>
+        </section>
+
+        <!-- Seção de Preços -->
+        <section id="precos" class="precos-section">
+            <h2>💰 Valores Acessíveis para Alunos de 10 a 16 Anos</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--lilas);">
+                Preços especiais para jovens aprendizes! Oferecemos condições especiais para que você possa começar sua jornada musical.
+            </p>
+            
+            <div class="precos-grid">
+                <!-- Plano Básico -->
+                <div class="plano-preco">
+                    <h3 class="plano-titulo">Plano Básico</h3>
+                    <p>Para quem quer começar sem compromisso</p>
+                    <div class="valor">R$ 120<span>/mês</span></div>
+                    <ul class="plano-beneficios">
+                        <li><i class="fas fa-check"></i> 1 aula por semana (50min)</li>
+                        <li><i class="fas fa-check"></i> Material didático em PDF</li>
+                        <li><i class="fas fa-check"></i> Suporte via WhatsApp básico</li>
+                        <li><i class="fas fa-check"></i> Acompanhamento de progresso</li>
+                        <li><i class="fas fa-check"></i> Acesso a grupo de alunos</li>
+                    </ul>
+                    <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Tenho%20interesse%20no%20Plano%20Básico%20de%20R$120/mês." 
+                       class="btn" 
+                       target="_blank"
+                       style="width: 100%;">
+                        Quero este Plano
+                    </a>
+                </div>
+                
+                <!-- Plano Recomendado -->
+                <div class="plano-preco recomendado">
+                    <h3 class="plano-titulo">Plano Intermediário</h3>
+                    <p>Mais resultado em menos tempo</p>
+                    <div class="valor">R$ 200<span>/mês</span></div>
+                    <ul class="plano-beneficios">
+                        <li><i class="fas fa-check"></i> 2 aulas por semana (50min cada)</li>
+                        <li><i class="fas fa-check"></i> Material didático completo</li>
+                        <li><i class="fas fa-check"></i> Suporte VIP via WhatsApp</li>
+                        <li><i class="fas fa-check"></i> Correções de áudio personalizadas</li>
+                        <li><i class="fas fa-check"></i> Playlist personalizada de exercícios</li>
+                        <li><i class="fas fa-check"></i> Acesso a todas as gravações das aulas</li>
+                    </ul>
+                    <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Tenho%20interesse%20no%20Plano%20Intermediário%20de%20R$200/mês." 
+                       class="btn btn-gold" 
+                       target="_blank"
+                       style="width: 100%;">
+                        Plano Mais Popular
+                    </a>
+                </div>
+                
+                <!-- Plano Premium -->
+                <div class="plano-preco">
+                    <h3 class="plano-titulo">Plano Familiar</h3>
+                    <p>Para irmãos ou amigos</p>
+                    <div class="valor">R$ 300<span>/mês</span></div>
+                    <ul class="plano-beneficios">
+                        <li><i class="fas fa-check"></i> 2 alunos (irmãos ou amigos)</li>
+                        <li><i class="fas fa-check"></i> 2 aulas por semana cada</li>
+                        <li><i class="fas fa-check"></i> Economia de R$ 100/mês</li>
+                        <li><i class="fas fa-check"></i> Material para ambos</li>
+                        <li><i class="fas fa-check"></i> Aulas individuais no mesmo horário</li>
+                        <li><i class="fas fa-check"></i> Desafios musicais em dupla</li>
+                    </ul>
+                    <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Tenho%20interesse%20no%20Plano%20Familiar%20de%20R$300/mês%20para%202%20alunos." 
+                       class="btn" 
+                       target="_blank"
+                       style="width: 100%;">
+                        Ideal para Irmãos
+                    </a>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 2rem; text-align: center;">
+                <h4 style="color: var(--dourado);">🎁 Promoção Especial para Novos Alunos</h4>
+                <p style="font-size: 1.2rem;">
+                    <strong>Primeira aula experimental GRATUITA</strong> + <strong>10% de desconto</strong> na mensalidade para matrículas realizadas este mês!
+                </p>
+                <p style="color: var(--lilas); font-style: italic;">
+                    <i class="fas fa-gift"></i> Material de apoio incluso em todos os planos!
+                </p>
+                <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Quero%20agendar%20minha%20aula%20experimental%20gratuita%20e%20saber%20sobre%20o%20desconto%20de%2010%%20na%20mensalidade." 
+                   class="btn btn-gold" 
+                   target="_blank"
+                   style="margin-top: 1rem;">
+                    <i class="fas fa-gift"></i> Quero minha Aula Grátis + Desconto
+                </a>
+            </div>
+            
+            <div class="card card-purple" style="margin-top: 2rem;">
+                <h4><i class="fas fa-info-circle"></i> Informações Adicionais</h4>
+                <ul class="lista-destaque">
+                    <li><strong>Formas de pagamento:</strong> PIX, cartão de crédito (parcelado) ou dinheiro</li>
+                    <li><strong>Duração do curso:</strong> 3 meses (12 aulas) com possibilidade de continuidade</li>
+                    <li><strong>Idade dos alunos:</strong> Especializado para jovens de 10 a 16 anos</li>
+                    <li><strong>Material necessário:</strong> Apenas um violão (não precisa ser caro!)</li>
+                    <li><strong>Local das aulas:</strong> Presencial em Recife/PE ou Online para todo Brasil</li>
+                    <li><strong>Horários flexíveis:</strong> Manhã, tarde ou noite - inclusive sábados</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Filosofia Pedagógica -->
+        <section id="filosofia" style="margin-top: 3rem;">
+            <h2>🎯 Filosofia Pedagógica para Jovens</h2>
+            <div class="modulos-grid">
+                <div class="modulo">
+                    <h3><i class="fas fa-gamepad"></i> Aprendizado Lúdico</h3>
+                    <p>Uso de jogos, desafios e repertório atual para manter o interesse dos jovens aprendizes.</p>
+                </div>
+                <div class="modulo">
+                    <h3><i class="fas fa-heart"></i> Baixa Pressão</h3>
+                    <p>Ambiente descontraído onde errar é parte do processo de aprendizado.</p>
+                </div>
+                <div class="modulo">
+                    <h3><i class="fas fa-mobile-alt"></i> Tecnologia Integrada</h3>
+                    <p>Uso de apps e recursos digitais que os jovens já dominam para acelerar o aprendizado.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Estrutura do Curso -->
+        <section id="planocurso" style="margin-top: 3rem;">
+            <h2>📅 Estrutura do Curso - 12 Aulas</h2>
+            
+            <h3>MÓDULO 1: FUNDAMENTOS (Aulas 1-4)</h3>
+            <div class="card card-gold">
+                <h4>Aula 1: Primeiro Contato</h4>
+                <ul class="lista-destaque">
+                    <li><strong>Objetivo:</strong> Familiarização sem pressão</li>
+                    <li>Conhecendo o violão (partes, números das casas, cordas)</li>
+                    <li>Postura correta (corpo e mãos)</li>
+                    <li>Exercício de palhetada livre (sem apertar acordes)</li>
+                    <li><strong>Atividade prática:</strong> Ritmo básico nas cordas soltas</li>
+                    <li><strong>Tarefa:</strong> 10 minutos diários de exercício de postura</li>
+                </ul>
+            </div>
+            
+            <div class="progress-container">
+                <p>Progresso do Módulo 1: Fundamentos</p>
+                <div class="progress-bar" style="width: 33%;"></div>
+            </div>
+            
+            <div style="text-align: center; margin: 3rem 0;">
+                <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Gostaria%20de%20ver%20o%20plano%20completo%20de%2012%20aulas%20e%20saber%20mais%20sobre%20os%20valores." 
+                   class="btn btn-gold" 
+                   target="_blank"
+                   style="font-size: 1.2rem; padding: 1rem 2rem;">
+                    <i class="fas fa-file-download"></i> Baixar Plano Completo das 12 Aulas
+                </a>
+            </div>
+        </section>
+        
+        <!-- Chamada para ação final -->
+        <section class="professor-section" style="margin-top: 3rem; margin-bottom: 3rem;">
+            <h2 style="color: var(--dourado); border: none; text-align: center;">Comece Sua Jornada Musical Hoje!</h2>
+            <p style="font-size: 1.2rem; text-align: center; max-width: 800px; margin-bottom: 1.5rem;">
+                <strong>Aula experimental gratuita</strong> para você conhecer minha metodologia antes de se comprometer!
+            </p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>Chamar no WhatsApp</strong>
+                        <div>(81) 98336-9114</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Enviar E-mail</strong>
+                        <div>israelfish34@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                <a href="https://wa.me/5581983369114?text=Olá%20Professor%20Israel!%20Tenho%20entre%2010%20e%2016%20anos%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental%20gratuita%20de%20violão." 
+                   class="btn btn-gold" 
+                   target="_blank"
+                   style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    <i class="fab fa-whatsapp"></i> Sou Jovem, Quero Aula Grátis!
+                </a>
+                
+                <a href="mailto:israelfish34@gmail.com?subject=Aula Experimental - Curso de Violão para Jovens&body=Olá Professor Israel, meu filho(a) tem entre 10 e 16 anos e gostaria de uma aula experimental gratuita de violão." 
+                   class="btn" 
+                   style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    <i class="fas fa-envelope"></i> Sou Pai/Mãe, Quero Informações
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <i class="fas fa-guitar"></i>
+            </div>
+            <h3 style="color: var(--dourado);">Curso de Violão para Iniciantes</h3>
+            <p>Professor Israel R. Silva | Especialista em ensino para jovens de 10 a 16 anos</p>
+            
+            <div class="contact-info" style="margin-top: 1.5rem; justify-content: center;">
+                <div class="contact-item" style="background: transparent; border: 1px solid var(--dourado);">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <div>(81) 98336-9114</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item" style="background: transparent; border: 1px solid var(--dourado);">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>E-mail</strong>
+                        <div>israelfish34@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--dourado-claro); max-width: 600px; margin-left: auto; margin-right: auto;">
+                <i class="fas fa-music"></i> Método desenvolvido especialmente para jovens. 
+                Aulas presenciais em Recife/PE e online para todo Brasil.
+            </p>
+            
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--lilas);">
+                &copy; 2023 Curso de Violão para Iniciantes - Professor Israel R. Silva. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // Efeito de rolagem suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animação de entrada para os cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card, .modulo, .plano-preco, .app-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+            
+            // Código para adicionar sua foto (substitua a URL abaixo pela sua foto)
+            // Para usar sua foto, remova o comentário das linhas abaixo e adicione o link da sua foto:
+            /*
+            const fotoContainer = document.getElementById('fotoProfessor');
+            fotoContainer.outerHTML = `
+                <div class="professor-foto">
+                    <img src="URL_DA_SUA_FOTO_AQUI" alt="Professor Israel R. Silva">
+                </div>
+            `;
+            */
+        });
+    </script>
+</body>
+</html>
